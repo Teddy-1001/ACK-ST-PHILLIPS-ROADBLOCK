@@ -1,4 +1,7 @@
- <aside id="sidebar"
+<% const navClass = (section) => activeSection === section
+    ? 'flex items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-white'
+    : 'flex items-center gap-3 rounded-xl px-4 py-3 text-white/65 transition hover:bg-white/10 hover:text-white'; %>
+<aside id="sidebar"
             class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-ack-purple text-white flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-300">
 
             <!-- LOGO -->
@@ -34,34 +37,29 @@
 
                 <div class="space-y-1">
 
-                    <a href="/admin/dashboard"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/10 text-white border border-white/10">
-                        <i class="fa-solid fa-house w-5 text-ack-gold"></i>
-                        <span class="text-sm font-medium">Overview</span>
+                    <a href="/admin/dashboard" class="<%= navClass('dashboard') %>">
+                        <i class="fa-solid fa-house w-5 <%= activeSection === 'dashboard' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'dashboard' ? 'font-medium' : '' %>">Overview</span>
                     </a>
 
-                    <a href="/admin/leadership"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-users w-5"></i>
-                        <span class="text-sm">Church Leadership</span>
+                    <a href="/admin/leadership" class="<%= navClass('leadership') %>">
+                        <i class="fa-solid fa-users w-5 <%= activeSection === 'leadership' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'leadership' ? 'font-medium' : '' %>">Church Leadership</span>
                     </a>
 
-                    <a href="/admin/schedules"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-regular fa-clock w-5"></i>
-                        <span class="text-sm">Service Schedules</span>
+                    <a href="/admin/schedules" class="<%= navClass('schedules') %>">
+                        <i class="fa-regular fa-clock w-5 <%= activeSection === 'schedules' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'schedules' ? 'font-medium' : '' %>">Service Schedules</span>
                     </a>
 
-                    <a href="/admin/ministries"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-hands-praying w-5"></i>
-                        <span class="text-sm">Ministries</span>
+                    <a href="/admin/ministries" class="<%= navClass('ministries') %>">
+                        <i class="fa-solid fa-hands-praying w-5 <%= activeSection === 'ministries' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'ministries' ? 'font-medium' : '' %>">Ministries</span>
                     </a>
 
-                    <a href="/admin/fellowships"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-people-group w-5"></i>
-                        <span class="text-sm">Fellowships</span>
+                    <a href="/admin/fellowships" class="<%= navClass('fellowships') %>">
+                        <i class="fa-solid fa-people-group w-5 <%= activeSection === 'fellowships' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'fellowships' ? 'font-medium' : '' %>">Fellowships</span>
                     </a>
 
                 </div>
@@ -73,28 +71,24 @@
 
                 <div class="space-y-1">
 
-                    <a href="/admin/sermons"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-video w-5"></i>
-                        <span class="text-sm">Sermons</span>
+                    <a href="/admin/sermons" class="<%= navClass('sermons') %>">
+                        <i class="fa-solid fa-video w-5 <%= activeSection === 'sermons' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'sermons' ? 'font-medium' : '' %>">Sermons</span>
                     </a>
 
-                    <a href="/admin/gallery"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-regular fa-images w-5"></i>
-                        <span class="text-sm">Gallery</span>
+                    <a href="/admin/gallery" class="<%= navClass('gallery') %>">
+                        <i class="fa-regular fa-images w-5 <%= activeSection === 'gallery' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'gallery' ? 'font-medium' : '' %>">Gallery</span>
                     </a>
 
-                    <a href="/admin/contacts"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-address-book w-5"></i>
-                        <span class="text-sm">Church Contacts</span>
+                    <a href="/admin/contacts" class="<%= navClass('contacts') %>">
+                        <i class="fa-solid fa-address-book w-5 <%= activeSection === 'contacts' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'contacts' ? 'font-medium' : '' %>">Church Contacts</span>
                     </a>
 
-                    <a href="/admin/settings"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition">
-                        <i class="fa-solid fa-gear w-5"></i>
-                        <span class="text-sm">Website Settings</span>
+                    <a href="/admin/settings" class="<%= navClass('settings') %>">
+                        <i class="fa-solid fa-gear w-5 <%= activeSection === 'settings' ? 'text-ack-gold' : '' %>"></i>
+                        <span class="text-sm <%= activeSection === 'settings' ? 'font-medium' : '' %>">Website Settings</span>
                     </a>
 
                 </div>
@@ -112,12 +106,11 @@
                     View Public Website
                 </a>
 
-                <button type="button"
-                    id="logoutBtn"
+                <a href="/admin/login"
                     class="w-full flex items-center gap-3 px-4 py-3 text-sm text-red-300 hover:bg-red-500/10 rounded-xl transition">
                     <i class="fa-solid fa-right-from-bracket"></i>
-                    Sign Out
-                </button>
+                    Authentication setup
+                </a>
 
             </div>
 

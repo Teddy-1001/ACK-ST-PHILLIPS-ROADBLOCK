@@ -123,7 +123,7 @@ export const ministries = [
     location: "Children's Chapel",
     leader: "Sunday School Superintendent",
     image: "/images/DSC_0914.JPG",
-    fallbackImage: "/images/bible-image.jpg",
+    fallbackImage: "/images/bible-image.webp",
     activities: [
       "Age-graded Bible lessons (Crèche to Teen)",
       "Memory verses, hymns, and craft activities",
@@ -195,8 +195,8 @@ export const ministries = [
     time: "6:00 PM – 8:00 PM",
     location: "Parish Hall",
     leader: "Bible Study Coordinator",
-    image: "/images/bible-image.jpg",
-    fallbackImage: "/images/bible-image.jpg",
+    image: "/images/bible-image.webp",
+    fallbackImage: "/images/bible-image.webp",
     activities: [
       "Verse-by-verse Bible teaching",
       "Small-group discussion and accountability",

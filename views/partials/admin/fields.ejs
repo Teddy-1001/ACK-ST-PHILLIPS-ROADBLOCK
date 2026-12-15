@@ -1,0 +1,28 @@
+<div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+    <% fields.forEach((field) => { const value = record ? record[field.key] : ''; const wide = field.type === 'textarea'; %>
+        <div class="<%= wide ? 'sm:col-span-2' : '' %>">
+            <% if (field.type === 'checkbox') { %>
+                <label class="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700">
+                    <input type="checkbox" name="<%= field.key %>" value="true" <%= value === true || (field.key === 'is_active' && value !== false) ? 'checked' : '' %> class="h-4 w-4 accent-ack-purple">
+                    <span><%= field.label %></span>
+                </label>
+            <% } else { %>
+                <label for="<%= field.key %>" class="mb-2 block text-sm font-semibold text-slate-700">
+                    <%= field.label %><%= field.required ? ' *' : '' %>
+                </label>
+                <% if (field.type === 'textarea') { %>
+                    <textarea id="<%= field.key %>" name="<%= field.key %>" rows="4" <%= field.required ? 'required' : '' %> class="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-ack-purple"><%= value || '' %></textarea>
+                <% } else if (field.type === 'select') { %>
+                    <select id="<%= field.key %>" name="<%= field.key %>" <%= field.required ? 'required' : '' %> class="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-ack-purple">
+                        <option value="">Select <%= field.label.toLowerCase() %></option>
+                        <% field.options.forEach((option) => { %>
+                            <option value="<%= option %>" <%= value === option ? 'selected' : '' %>><%= option %></option>
+                        <% }) %>
+                    </select>
+                <% } else { %>
+                    <input id="<%= field.key %>" type="<%= field.type %>" name="<%= field.key %>" value="<%= value || '' %>" <%= field.required ? 'required' : '' %> class="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm outline-none focus:border-ack-purple">
+                <% } %>
+            <% } %>
+        </div>
+    <% }) %>
+</div>

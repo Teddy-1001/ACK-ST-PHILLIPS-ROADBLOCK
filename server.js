@@ -1,9 +1,9 @@
 import express from 'express'
-import ejs from 'ejs'
 const PORT = 3500
 const app = express()
 import path from 'path'
 import { fileURLToPath } from 'url'
+import adminRouter, { galleryItems } from './routes/admin.js'
 import schedule from './data/schedule.js'
 import { fellowships, getFellowshipDetails } from './data/fellowships.js'
 import { ministries, PARISH_CONTACT } from './data/ministries.js'
@@ -17,6 +17,7 @@ const viewsPath = path.join(__dirname, "views")
 const publicPath = path.join(__dirname, "public")
 
 app.use(express.static(publicPath))
+app.use('/admin', adminRouter)
 
 app.set("view engine", "ejs")
 app.set("views", viewsPath)
@@ -87,7 +88,7 @@ app.get("/give", (req, res) => {
 });
 
 app.get("/gallery", (req, res) => {
-  res.render("gallery");
+  res.render("gallery", { galleryItems });
 });
 
 app.get("/leadership", (req, res) => {
@@ -106,113 +107,6 @@ app.get("/services", (req, res) => {
         title: "Church Services | ACK St. Phillips Roadblock"
     });
 });
-
-
-app.get("/admin/dashboard", (req, res) => {
-
-    const schedules = [
-        {
-            title: "English Service",
-            day: "Sunday",
-            start_time: "8:00 AM",
-            end_time: "9:00 AM"
-        },
-        {
-            title: "Kiswahili Service",
-            day: "Sunday",
-            start_time: "10:00 AM",
-            end_time: "12:30 PM"
-        },
-        {
-            title: "Sunday School & Teens",
-            day: "Sunday",
-            start_time: "9:00 AM",
-            end_time: "9:00 AM"
-        },
-        {
-            title: "Estate Fellowships",
-            day: "Sunday",
-            start_time: "2:00 PM",
-            end_time: "4:00 PM"
-        }
-    ];
-
-    res.render("admin/dashboard", {
-        stats: {
-            leaders: leadership.length,
-            schedules: schedules.length,
-            sermons: 0,
-            gallery: 0
-        },
-        schedules
-    });
-
-});
-
-app.get("/admin/leadership", (req, res) => {
-
-    const leaders = [...leadership].sort(
-        (a, b) => a.order - b.order
-    );
-
-    res.render("admin/leadership", {
-        leaders
-    });
-
-});
-
-app.get("/admin/schedules", (req, res) => {
-
-    const schedules = [
-        {
-            id: 1,
-            title: "English Service",
-            day: "Sunday",
-            start_time: "08:00 AM",
-            end_time: "09:00 AM",
-            location: "Main Sanctuary",
-            description: "Sunday worship service",
-            is_active: true
-        },
-        {
-            id: 2,
-            title: "Kiswahili Service",
-            day: "Sunday",
-            start_time: "10:00 AM",
-            end_time: "12:30 PM",
-            location: "Main Sanctuary",
-            description: "Kiswahili worship service",
-            is_active: true
-        },
-        {
-            id: 3,
-            title: "Sunday School & Teens",
-            day: "Sunday",
-            start_time: "09:00 AM",
-            end_time: "11:00 AM",
-            location: "Children's Church",
-            description: "Children and teenagers fellowship",
-            is_active: true
-        },
-        {
-            id: 4,
-            title: "Estate Fellowships",
-            day: "Wednesday",
-            start_time: "02:00 PM",
-            end_time: "04:00 PM",
-            location: "Various Estates",
-            description: "Community fellowship meetings",
-            is_active: true
-        }
-    ];
-
-    res.render("admin/schedules", {
-        schedules
-    });
-
-});
-
-
 
 
 app.get("/sitemap.xml", (req, res) => {
